@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summer 2027 men's golf leagues near Dayton</title>
+<meta name="claude:search" content="A shortlist of evening men's summer golf leagues within about a 15-minute drive of Dayton, Minnesota, for the 2027 season. Open leagues get a card with night, tee times, format, cost and contact, and full leagues are listed by name. Laid out like a clubhouse notice board in fairway green with a flag-yellow accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a12);--ink:light-dark(#0f1f16,#e9f2ec);--mute:light-dark(#4b5e53,#a7bcb0);--green:#14532d;--deep:light-dark(#14532d,#0f3d22);--pale:light-dark(#ecf5ef,#12271a);--line:light-dark(#d5e4da,#24402f);--flag:#f5c518;--card:light-dark(#ffffff,#10241a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#f2f8f4;padding:40px 0 44px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+@media(max-width:820px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.hero p{max-width:60ch;color:#cfe3d6;margin:14px 0 0}
+.hero .meta{font-size:14px;color:#a9c9b4;margin-top:18px}
+.ladder{background:#0f3d22;border-radius:14px;padding:20px 20px 14px}
+.ladder h2{font-size:17px;font-weight:700;margin-bottom:14px;color:#fff}
+.rung{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar{height:26px;border-radius:0 13px 13px 0;background:#2f7d4f;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-weight:600;color:#fff;font-size:13px}
+.limit{font-size:12px;color:#a9c9b4;margin-top:10px}
+</style>
+<header class="hero">
+ <div class="wrap grid">
+  <div>
+   <h1>Evening men's golf leagues within 15 minutes of home</h1>
+   <p>Weeknight leagues at four courses around Dayton, MN for the 2027 season. The leagues to look at are Daytona's Tuesday and Thursday men's nights, Green Haven on Thursday and Links at Northfork on Tuesday. Most courses haven't posted 2027 sign-ups yet, so these details come from each course's current page and need a quick call to confirm.</p>
+   <p class="meta">Researched December 18, 2026 · drive times are rough estimates from Dayton</p>
+  </div>
+  <div class="ladder" aria-label="Estimated drive time to each course">
+   <h2>Estimated drive from home</h2>
+   <div id="ladder"></div>
+   <p class="limit">Dashed yellow line = 15-minute limit. Check your own route in Maps.</p>
+  </div>
+ </div>
+</header>
+
+<style>
+.list{padding:38px 0 10px}
+.list h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+.sub{color:var(--mute);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px}
+.card .cn{font-size:14px;color:var(--mute);font-weight:600}
+.card h3{font-size:20px;line-height:1.2}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;background:#dcf3e3;color:#14532d}.tag.warn{background:#fff3c4;color:#6b5200}
+dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 10px;margin:0;font-size:14.5px}
+dt{color:var(--mute)}dd{margin:0}
+.note{font-size:14px;background:var(--pale);border-radius:8px;padding:8px 10px;margin:0}
+.links{font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+.card label{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:600;margin-top:auto;min-height:44px;cursor:pointer}
+.card input{width:22px;height:22px;accent-color:var(--green)}
+.card input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.card.on{border-color:var(--flag);box-shadow:0 0 0 2px var(--flag)}
+</style>
+<section class="list">
+ <div class="wrap">
+  <h2>Evening leagues to look at</h2>
+  <div class="cards" id="out"></div>
+ </div>
+</section>
+
+<style>
+.fullsec{padding:30px 0 10px}
+.fullsec h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+.fl{list-style:none;margin:0;padding:0;max-width:760px;border-top:1px solid var(--line)}
+.fl li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line)}
+.fl b{font-weight:600}
+.fl span{color:var(--mute)}
+.full{font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;background:#fde2e1;color:#8a1c17}
+</style>
+<section class="fullsec">
+ <div class="wrap">
+  <h2>Full leagues</h2>
+  <ul class="fl" id="full"></ul>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--deep);color:#dbeadf;padding:34px 0 40px;margin-top:36px}
+.foot h2{font-size:24px;color:#fff;margin-bottom:12px}
+.foot ul{margin:0;padding-left:20px;max-width:80ch}
+.foot li{margin:6px 0}
+.foot .small{font-size:13px;color:#a9c9b4;margin-top:18px}
+</style>
+<footer class="foot">
+ <div class="wrap">
+  <h2>Before you sign up</h2>
+  <ul>
+   <li>Most courses post next season's league details in late winter or early spring. Call in February or March to ask about 2027 openings; returning players usually get first claim.</li>
+   <li>All of these leagues ask for a USGA (GHIN) handicap. Northfork includes it in the fee.</li>
+   <li>Full leagues often still need subs. Asking to sub is a common way in for the following year.</li>
+  </ul>
+  <p class="small">Sources: each course's own league page, linked on every card. Facts are as posted on those pages in fall 2026 and may change for 2027.</p>
+ </div>
+</footer>
+
+<script>
+{
+const courses=[["Daytona Golf Club",5],["Pheasant Acres",10],["Green Haven",12],["Links at Northfork",15]];
+const open=[
+ {c:"Daytona Golf Club",town:"Dayton",phone:"763-427-6110",url:"https://www.daytonagolfclub.com/golf-leagues",n:"Tuesday Evening Men's League",when:"Tuesdays, standing tee times 3:30–6:09 pm",holes:"9 (front/back rotate)",fmt:"Individual, 2-person or 4-person games that change weekly; USGA handicap; paid out weekly",cost:"Not listed; optional $5 net skins",note:"Closest course and the only Daytona men's evening league not marked full. Call to ask about 2027 fees and spots."},
+ {c:"Daytona Golf Club",town:"Dayton",phone:"763-427-6110",url:"https://www.daytonagolfclub.com/golf-leagues",n:"Thursday Evening Men's League",tag:"Marked full in 2026",when:"Thursdays, standing tee times 3:30–6:09 pm",holes:"9 (front/back rotate)",fmt:"Individual, 2-person or 4-person games; USGA handicap; paid out weekly",cost:"Not listed; optional $5 net skins",note:"Daytona's site still showed this league as full from last season. Call to check 2027 openings."},
+ {c:"Green Haven Golf Course",town:"Anoka",phone:"763-567-9240",url:"https://www.greenhavenmensclub.org/9-hole-city-league/",n:"9 Hole City League",when:"Thursdays, about 4:30–5:00 pm; May to mid-September",holes:"9",fmt:"Individual matches against players of similar ability; no partner or team needed; pairings set for the whole season",cost:"$100/yr Men's Club membership + $25 league fee",note:"The $25 is a one-time league fee, not $25 per nine, and most of it comes back as end-of-season prizes. Men 18+. Contact Brent Messerschmidt, bcgm@comcast.net."},
+ {c:"The Links at Northfork",town:"Ramsey",phone:"763-241-0506",url:"https://www.golfthelinks.com/golf-leagues-in-ramsey-minnesota-mn",n:"Tuesday 9-Hole League",when:"Tuesdays, 5:30–6:00 pm shotgun; Apr 27 – Aug 24, 2027",holes:"9",fmt:"Round robin for two-person teams; handicap required",cost:"$699 per season (handicap, prize fund, green fee, half cart, banquet)",note:"2027 dates already posted. Good fit if you join as a pair. Page doesn't say men-only. Pay in advance; last year's players get priority."}
+];
+const full=[
+ ["Daytona Golf Club","Mixed Evening Leagues (Mon, Tue, Wed)"],
+ ["Pheasant Acres Golf Club","Men's 9 Hole League (Wed night)"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("ladder").innerHTML=courses.map(([n,m])=>`<div class="rung"><span>${esc(n)}</span><div style="position:relative"><div class="bar" style="width:${m/20*100}%">~${m} min</div><div style="position:absolute;top:-4px;bottom:-4px;left:75%;border-left:2px dashed var(--flag)"></div></div></div>`).join("");
+document.getElementById("out").innerHTML=open.map(l=>{
+ return `<article class="card"><span class="tag${l.tag?" warn":""}">${esc(l.tag||"Open")}</span><div class="cn">${esc(l.c)} · ${esc(l.town)} · ${esc(l.phone)}</div><h3>${esc(l.n)}</h3><dl><dt>When</dt><dd>${esc(l.when)}</dd><dt>Holes</dt><dd>${esc(l.holes)}</dd><dt>Format</dt><dd>${esc(l.fmt)}</dd><dt>Cost</dt><dd>${esc(l.cost)}</dd></dl><p class="note">${esc(l.note)}</p><div class="links"><a href="${esc(l.url)}" target="_blank" rel="noopener">League page ↗</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.c+" "+l.town+" MN")}" target="_blank" rel="noopener">Map ↗</a></div></article>`}).join("");
+document.getElementById("full").innerHTML=full.map(([c,n])=>`<li><div><b>${esc(c)}</b> <span>· ${esc(n)}</span></div><span class="full">Full</span></li>`).join("");
+}
+</script>
+</body>
+</html>
